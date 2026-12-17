@@ -111,6 +111,40 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## 🔌 API Endpoints
+
+All API routes are prefixed with `/api`.
+
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| **AUTH** | | | |
+| `POST` | `/api/auth/register` | Public | Register a new user account |
+| `POST` | `/api/auth/login` | Public | Login & set HTTP-only JWT cookie |
+| `POST` | `/api/auth/logout` | Private | Clear auth cookie & logout |
+| `GET` | `/api/auth/me` | Private | Get currently logged-in user |
+| **CATEGORIES & MENU** | | | |
+| `GET` | `/api/categories` | Public | Fetch all food categories |
+| `GET` | `/api/menus` | Public | Fetch all menu items |
+| `GET` | `/api/menus/:id` | Public | Get details of a single menu item |
+| **CART** | | | |
+| `GET` | `/api/cart` | Private | Get current user's cart items |
+| `POST` | `/api/cart` | Private | Add an item to the cart |
+| `PUT` | `/api/cart/:itemId` | Private | Update item quantity in cart |
+| `DELETE` | `/api/cart/:itemId` | Private | Remove an item from cart |
+| **ORDERS** | | | |
+| `POST` | `/api/orders` | Private | Place a new food order |
+| `GET` | `/api/orders/my-orders` | Private | Get logged-in user's order history |
+| **MESSAGES** | | | |
+| `POST` | `/api/messages` | Public | Send a contact/support message |
+| **ADMIN** | | | |
+| `GET` | `/api/admin/stats` | Admin | Dashboard overview & analytics |
+| `POST` | `/api/categories` | Admin | Create a new category |
+| `POST` | `/api/menus` | Admin | Add a new menu item (with ImageKit) |
+| `GET` | `/api/orders` | Admin | View all customer orders |
+| `PUT` | `/api/orders/:id/status` | Admin | Update order delivery status |
+
+
 **Author**
 
 Faria (Faria WebDev)
