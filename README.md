@@ -80,7 +80,10 @@ food-delivery/
 └── render.yaml              # Render deployment configuration
 
 ```
+**Environment Variables**
+
 ****backend/.env
+```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
@@ -90,22 +93,24 @@ IMAGEKIT_PRIVATE_KEY=your_imagekit_private_key
 IMAGEKIT_URL_ENDPOINT=your_imagekit_url_endpoint
 
 
-**Environment Variables**
+```
 
 ### Run the Application
 
 ## Backend (dev mode):
 
+```bash
 cd backend
 npm install
 npm run dev
-
+```
 ## Frontend:
 
+```bash
 cd frontend
 npm install
 npm run dev
-
+```
 **Author**
 
 Faria (Faria WebDev)
