@@ -82,7 +82,7 @@ food-delivery/
 ```
 **Environment Variables**
 
-****backend/.env
+**backend/.env**
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
