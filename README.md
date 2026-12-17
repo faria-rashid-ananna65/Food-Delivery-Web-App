@@ -113,3 +113,16 @@ Faria (Faria WebDev)
 GitHub: (https://github.com/faria-rashid-ananna65)
 
 LinkedIn: (https://www.linkedin.com/in/faria-rashid-ananna-a06839335)
+
+
+### Phase 1 - Mobile (Future)
+- [ ] React Native mobile app
+- [ ] Offline mode with sync
+- [ ] Camera integration for task attachments
+- [ ] Biometric login
+
+---
+
+## License
+
+MIT
