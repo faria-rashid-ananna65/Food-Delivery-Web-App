@@ -145,13 +145,11 @@ All API routes are prefixed with `/api`.
 | `PUT` | `/api/orders/:id/status` | Admin | Update order delivery status |
 
 
-**Author**
+### Author
 
-Faria (Faria WebDev)
-
-GitHub: (https://github.com/faria-rashid-ananna65)
-
-LinkedIn: (https://www.linkedin.com/in/faria-rashid-ananna-a06839335)
+**Faria Rashid Ananna (Faria WebDev)**
+**GitHub: (https://github.com/faria-rashid-ananna65)**
+**LinkedIn: (https://www.linkedin.com/in/faria-rashid-ananna-a06839335)**
 
 
 ### Phase 1 - Mobile (Future)
