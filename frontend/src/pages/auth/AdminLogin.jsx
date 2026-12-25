@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect  } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../context/AuthContext";
@@ -6,7 +6,7 @@ import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import toast from "react-hot-toast";
 
 const AdminLogin = () => {
-  const [showPassword, setShowPassword] = useState(false);
+ const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -14,8 +14,20 @@ const AdminLogin = () => {
   const {
     register,
     handleSubmit,
+    reset,
+    resetField,
     formState: { errors },
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  useEffect(() => {
+    reset({ email: "", password: "" });
+    setShowPassword(false);
+  }, [reset]);
 
   const onSubmit = async (data) => {
     try {
@@ -24,13 +36,16 @@ const AdminLogin = () => {
 
       if (result.user.role !== "admin") {
         toast.error("This is not an admin account");
+        resetField("password");
         return;
       }
 
       toast.success("Welcome Admin!");
+      reset({ email: "", password: "" });
       navigate("/admin");
     } catch (error) {
       toast.error(error.response?.data?.message || "Login failed");
+      resetField("password");
     } finally {
       setLoading(false);
     }
@@ -49,6 +64,7 @@ const AdminLogin = () => {
 
         <form
           onSubmit={handleSubmit(onSubmit)}
+          autoComplete="off"
           className="bg-white rounded-2xl shadow-sm p-6 space-y-4"
         >
           <div>
@@ -57,6 +73,7 @@ const AdminLogin = () => {
             </label>
             <input
               type="email"
+              autoComplete="off"
               {...register("email", {
                 required: "Email is required",
                 pattern: {
@@ -79,6 +96,7 @@ const AdminLogin = () => {
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
                 {...register("password", {
                   required: "Password is required",
                 })}
