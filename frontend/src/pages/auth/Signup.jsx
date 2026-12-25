@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../context/AuthContext";
@@ -14,17 +14,33 @@ const Signup = () => {
   const {
     register,
     handleSubmit,
+    reset,
+    resetField,
     formState: { errors },
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
+  });
+
+  // Page open holei ager form values clear
+  useEffect(() => {
+    reset({ name: "", email: "", password: "" });
+    setShowPassword(false);
+  }, [reset]);
 
   const onSubmit = async (data) => {
     try {
       setLoading(true);
-      const result = await signup(data.name, data.email, data.password);
+      await signup(data.name, data.email, data.password);
       toast.success("Account created!");
+      reset({ name: "", email: "", password: "" });
       navigate("/");
     } catch (error) {
       toast.error(error.response?.data?.message || "Signup failed");
+      resetField("password");
     } finally {
       setLoading(false);
     }
@@ -40,6 +56,7 @@ const Signup = () => {
 
         <form
           onSubmit={handleSubmit(onSubmit)}
+          autoComplete="off"
           className="bg-white rounded-2xl shadow-sm p-6 space-y-4"
         >
           <div>
@@ -48,6 +65,7 @@ const Signup = () => {
             </label>
             <input
               type="text"
+              autoComplete="name"
               {...register("name", {
                 required: "Name is required",
                 minLength: {
@@ -69,6 +87,7 @@ const Signup = () => {
             </label>
             <input
               type="email"
+              autoComplete="off"
               {...register("email", {
                 required: "Email is required",
                 pattern: {
@@ -91,6 +110,7 @@ const Signup = () => {
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
                 {...register("password", {
                   required: "Password is required",
                   minLength: {
