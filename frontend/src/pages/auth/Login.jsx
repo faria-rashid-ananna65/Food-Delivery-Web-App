@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../context/AuthContext";
@@ -14,14 +14,28 @@ const Login = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  // Page open holei ager form values clear
+  useEffect(() => {
+    reset({ email: "", password: "" });
+    setShowPassword(false);
+  }, [reset]);
 
   const onSubmit = async (data) => {
     try {
       setLoading(true);
       const result = await login(data.email, data.password);
       toast.success("Welcome back!");
+      reset({ email: "", password: "" });
+
       if (result.user.role === "admin") {
         navigate("/admin");
       } else {
@@ -29,6 +43,7 @@ const Login = () => {
       }
     } catch (error) {
       toast.error(error.response?.data?.message || "Login failed");
+      resetField("password"); // চাইলে useForm থেকে resetField ও নিতে পারো
     } finally {
       setLoading(false);
     }
@@ -43,7 +58,7 @@ const Login = () => {
         </div>
 
         <form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={handleSubmit(onSubmit)} autoComplete="off"
           className="bg-white rounded-2xl shadow-sm p-6 space-y-4"
         >
           <div>
@@ -52,6 +67,7 @@ const Login = () => {
             </label>
             <input
               type="email"
+              autoComplete="off"
               {...register("email", {
                 required: "Email is required",
                 pattern: {
@@ -74,6 +90,7 @@ const Login = () => {
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
                 {...register("password", {
                   required: "Password is required",
                   minLength: {
