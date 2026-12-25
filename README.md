@@ -6,10 +6,24 @@ A production-ready, full-stack food delivery web application built with the **ME
 [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=for-the-badge&logo=github)](https://github.com/faria-rashid-ananna65/Food-Delivery-Web-App)
 [![Stack](https://img.shields.io/badge/Stack-MERN-339933?style=for-the-badge&logo=mongodb&logoColor=white)](#tech-stack)
 
+## Demo Accounts
+
+### Admin Account
+- **Email:** `admin1@gmail.com.com`
+- **Password:** `admin123`
+
+### Regular User Account
+- **Email:** `demo1@gmail.com`
+- **Password:** `demo123`
+
 Website Screenshots
-![Homepage Screenshot](./screenshots/home.png)
-![Menu & Cart](./screenshots/menu.png)
-![Admin Dashboard](./screenshots/admin.png)
+![Homepage Screenshot](./screenshot/home.png)
+![Menu](./screenshot/menu.png)
+![Cart](./screenshot/cart.png)
+![Order place](./screenshot/order_place.png)
+![Admin Dashboard](./screenshot/admin.png)
+![Admin menu_add page](./screenshot/menu_add.png)
+![Admin order page ](./screenshot/admin_order.png)
 ---
 
 ## ✨ Key Features
